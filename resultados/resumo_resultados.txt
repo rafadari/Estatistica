@@ -1,0 +1,131 @@
+RESUMO ESTATISTICO - TRABALHO FINAL
+================================================================================
+
+Quantidade de registros: 220
+Quantidade de variaveis originais: 22
+Quantidade de variaveis analisadas com derivados: 28
+
+CLASSIFICACAO DAS VARIAVEIS
+                  variavel tipo_python      classificacao_estatistica                                                      descricao
+                id_projeto       int64     Quantitativa discreta / ID                                 Identificador único do projeto
+             ano_conclusao       int64 Qualitativa ordinal / temporal                             Ano em que o projeto foi concluído
+             setor_cliente         str            Qualitativa nominal                                    Setor de atuação do cliente
+               metodologia         str            Qualitativa nominal                    Metodologia predominante de desenvolvimento
+                    equipe         str            Qualitativa nominal                                Equipe responsável pelo projeto
+             porte_projeto         str            Qualitativa ordinal                                         Porte geral do projeto
+              complexidade         str            Qualitativa ordinal                                Complexidade técnica do projeto
+       num_desenvolvedores       int64          Quantitativa discreta                         Quantidade de desenvolvedores alocados
+    experiencia_media_anos     float64          Quantitativa contínua                                    Experiência média da equipe
+    duracao_planejada_dias       int64          Quantitativa discreta                                    Duração prevista do projeto
+         duracao_real_dias       int64          Quantitativa discreta                                        Duração real do projeto
+               atraso_dias       int64          Quantitativa discreta                       Diferença entre duração real e planejada
+       mudancas_requisitos       int64          Quantitativa discreta               Quantidade de mudanças de requisitos registradas
+              horas_extras     float64          Quantitativa contínua                   Total de horas extras registradas no projeto
+                bugs_total       int64          Quantitativa discreta Total de bugs identificados após testes internos e homologação
+             bugs_criticos       int64          Quantitativa discreta                           Total de bugs críticos identificados
+tempo_medio_correcao_horas     float64          Quantitativa contínua                              Tempo médio para correção de bugs
+          retrabalho_horas     float64          Quantitativa contínua                                   Total de horas de retrabalho
+        custo_estimado_mil     float64          Quantitativa contínua                                      Custo estimado do projeto
+            custo_real_mil     float64          Quantitativa contínua                                          Custo real do projeto
+        satisfacao_cliente     float64 Quantitativa discreta / escala                                  Nota de satisfação do cliente
+         entregue_no_prazo         str            Qualitativa nominal                      Indica se o projeto foi entregue no prazo
+
+ESTATISTICAS DESCRITIVAS
+                        count     mean  median        var      std   min    max   moda       q1      q2       q3
+experiencia_media_anos  220.0    4.281    4.30      2.114    1.454   0.8    9.1    3.3    3.300    4.30    5.300
+duracao_planejada_dias  220.0  127.936  121.50   3215.284   56.703  35.0  303.0   99.0   82.750  121.50  161.000
+duracao_real_dias       220.0  145.473  136.00   5003.155   70.733  28.0  381.0   61.0   92.750  136.00  185.000
+atraso_dias             220.0   17.536   16.00    490.460   22.146 -34.0  111.0   22.0    4.000   16.00   28.000
+horas_extras            220.0   96.558   88.60   3221.159   56.755   0.0  290.9    0.0   55.600   88.60  132.825
+bugs_total              220.0   30.768   29.00    302.407   17.390   0.0   86.0   29.0   17.000   29.00   43.000
+bugs_criticos           220.0    4.755    4.00     16.040    4.005   0.0   17.0    0.0    2.000    4.00    7.000
+retrabalho_horas        220.0  161.981  160.00   7038.007   83.893   0.0  421.0    0.0   98.550  160.00  217.025
+custo_estimado_mil      220.0  245.012  220.85  17478.748  132.207  68.9  672.1  132.6  138.825  220.85  295.650
+custo_real_mil          220.0  309.817  280.20  26317.000  162.225  68.3  784.9  159.6  183.725  280.20  374.000
+satisfacao_cliente      220.0    6.286    6.40      3.233    1.798   1.1    9.4    5.8    5.400    6.40    7.700
+
+FREQUENCIAS CATEGORICAS
+
+ano_conclusao
+ano_conclusao
+2025    114
+2024    106
+
+setor_cliente
+setor_cliente
+Governo      41
+Varejo       37
+Saúde        37
+Finanças     36
+Indústria    36
+Educação     33
+
+metodologia
+metodologia
+Ágil           97
+Tradicional    75
+Híbrida        48
+
+equipe
+equipe
+Beta     41
+Gamma    39
+Omega    36
+Sigma    36
+Delta    35
+Alpha    33
+
+porte_projeto
+porte_projeto
+Médio      97
+Pequeno    89
+Grande     34
+
+complexidade
+complexidade
+Média         81
+Alta          68
+Baixa         56
+Muito alta    15
+
+entregue_no_prazo
+entregue_no_prazo
+Não    177
+Sim     43
+
+CORRELACOES RELEVANTES
+                              relacao        metodo  coeficiente  p_valor                 interpretacao
+  experiencia_media_anos x bugs_total       pearson      -0.1245 0.065295    Associacao fraca negativa.
+  experiencia_media_anos x bugs_total      spearman      -0.1077 0.111242    Associacao fraca negativa.
+       complexidade_cod x atraso_dias      spearman       0.6346 0.000000    Associacao forte positiva.
+retrabalho_horas x satisfacao_cliente       pearson      -0.8128 0.000000    Associacao forte negativa.
+retrabalho_horas x satisfacao_cliente      spearman      -0.8155 0.000000    Associacao forte negativa.
+ horas_extras x entregue_no_prazo_cod pointbiserial      -0.4073 0.000000 Associacao moderada negativa.
+   porte_projeto_cod x custo_real_mil      spearman       0.8854 0.000000    Associacao forte positiva.
+
+INTERVALOS DE CONFIANCA DE 95%
+                               parametro                                                        justificativa  estimativa  limite_inferior  limite_superior
+            Media de atraso dos projetos     Atraso e um indicador central para avaliar cumprimento de prazo.     17.5360          14.5940          20.4790
+          Media de satisfacao do cliente      Satisfacao resume a percepcao final do cliente sobre a entrega.      6.2860           6.0470           6.5250
+Proporcao de projetos entregues no prazo A proporcao mede diretamente a confiabilidade de entrega da empresa.      0.1955           0.1431           0.2479
+
+TESTES DE HIPOTESES
+                                                                objetivo          teste                                                                                 H0                                                                             H1  estatistica  p_valor     decisao                                               interpretacao
+                Verificar se projetos de alta complexidade atrasam mais. Mann-Whitney U O atraso de projetos de alta/muito alta complexidade nao e maior que o dos demais. O atraso de projetos de alta/muito alta complexidade e maior que o dos demais.    9674.0000 0.000000 Rejeitar H0    Ha evidencia de maior atraso em projetos mais complexos.
+                         Comparar o desempenho geral entre metodologias. Kruskal-Wallis                 A distribuicao do indice de desempenho e igual entre metodologias.                     Pelo menos uma metodologia apresenta desempenho diferente.      11.6043 0.003021 Rejeitar H0 Ha evidencia de diferenca de desempenho entre metodologias.
+Avaliar se horas extras diferem entre entregas no prazo e fora do prazo.     t de Welch                                   A media de horas extras e igual nos dois grupos.                           A media de horas extras e diferente nos dois grupos.      -9.3879 0.000000 Rejeitar H0    Horas extras diferem significativamente entre os grupos.
+
+DESEMPENHO POR METODOLOGIA
+             projetos  atraso_medio  bugs_medios  retrabalho_medio  satisfacao_media  desempenho_medio  taxa_no_prazo
+metodologia                                                                                                          
+Ágil               97        11.371       28.206           159.057             6.727             0.409          0.309
+Híbrida            48        16.646       29.562           162.054             6.279             0.016          0.188
+Tradicional        75        26.080       34.853           165.716             5.721            -0.539          0.053
+
+CONCLUSOES AUTOMATICAS
+1. A base possui 220 projetos e 28 variaveis apos os campos derivados.
+2. O atraso medio foi de 17.54 dias, com mediana de 16.00 dias.
+3. A satisfacao media do cliente foi 6.29 em uma escala de 0 a 10.
+4. A taxa de projetos entregues no prazo foi 19.5%.
+5. Retrabalho e satisfacao apresentam associacao forte negativa. (r=-0.8128).
+6. Pelo indice composto de desempenho, a metodologia com melhor resultado medio foi Ágil.
